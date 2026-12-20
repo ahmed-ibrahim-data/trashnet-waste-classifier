@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Downloaded data (rebuilt by `python -m trashnet.prepare`)
+data/dataset-resized/
+data/dataset-resized.zip
+data/pretrained/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

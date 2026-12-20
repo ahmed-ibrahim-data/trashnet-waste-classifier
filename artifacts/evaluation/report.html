@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نتائج تصنيف المخلفات</title>
+<style>
+  * {box-sizing: border-box;}
+  body {margin:0;background:#f1f5f0;color:#182e25;font:16px/1.8 Tahoma,Arial,sans-serif;}
+  main {width:min(1040px,calc(100% - 32px));margin:24px auto 40px;}
+  header,section {padding:clamp(16px,4vw,32px);border-radius:16px;margin-bottom:16px;}
+  header {background:#124535;color:#fff;}
+  h1,h2 {margin:0 0 8px;line-height:1.45;}
+  p {margin:0;}
+  section {background:white;border:1px solid #d8e5db;}
+  table {width:100%;border-collapse:collapse;text-align:right;}
+  td,th {padding:8px;border-bottom:1px solid #e1e9e2;}
+  td {font-variant-numeric:tabular-nums;}
+  figure {margin:0;}
+  img {width:100%;height:auto;display:block;}
+  a {color:#175c43;}
+  @media(max-width:560px) {td,th {padding:6px;font-size:.85rem;overflow-wrap:anywhere;}}
+</style>
+</head>
+<body><main>
+<header>
+  <h1>نتائج تصنيف المخلفات</h1>
+  <p>اختبرنا الموديلين على نفس 377 صورة. الموديل الافتراضي في الديمو هو <bdi>MobileNetV2</bdi>، واتحدد بأعلى Macro-F1 على مجموعة التحقق.</p>
+</header>
+<section>
+  <h2>مقارنة الموديلين</h2>
+  <table><thead><tr><th>الموديل</th><th>Macro-F1 على التحقق</th><th>الدقة على الاختبار</th><th>Macro-F1 على الاختبار</th></tr></thead>
+  <tbody><tr><th>CNN</th><td>73.40%</td><td>76.92%</td><td>74.99%</td></tr><tr><th>MobileNetV2</th><td>85.63%</td><td>87.00%</td><td>85.06%</td></tr></tbody></table>
+</section>
+<section>
+  <h2>درجة F1 لكل فئة على الاختبار</h2>
+  <table><thead><tr><th>الفئة</th><th>عدد الصور</th><th>CNN</th><th>MobileNetV2</th></tr></thead>
+  <tbody><tr><th>كرتون</th><td>60</td><td>84.48%</td><td>92.17%</td></tr><tr><th>زجاج</th><td>75</td><td>71.86%</td><td>87.07%</td></tr><tr><th>معدن</th><td>61</td><td>71.88%</td><td>81.97%</td></tr><tr><th>ورق</th><td>89</td><td>85.06%</td><td>91.53%</td></tr><tr><th>بلاستيك</th><td>72</td><td>76.19%</td><td>86.49%</td></tr><tr><th>مخلفات أخرى</th><td>20</td><td>60.47%</td><td>71.11%</td></tr></tbody></table>
+</section>
+<section>
+  <h2>أخطاء التصنيف</h2>
+  <p>كل صف يمثل الفئة الحقيقية وكل عمود يمثل توقع الموديل. الأرقام داخل الخانات هي عدد الصور.</p>
+  <figure><img alt="مصفوفة أخطاء التصنيف لكل موديل" src="confusion-matrices.png"></figure>
+  <ul><li>معدن اتصنّف زجاج في 6 صور.</li><li>زجاج اتصنّف بلاستيك في 6 صور.</li><li>بلاستيك اتصنّف معدن في 5 صور.</li></ul>
+</section>
+<section>
+  <h2>أداء التحقق أثناء التدريب</h2>
+  <p>النقطة على كل منحنى بتوضح الجولة اللي اتحفظ عندها الموديل.</p>
+  <figure><img alt="منحنيات Macro-F1 على مجموعة التحقق" src="learning-curves.png"></figure>
+</section>
+<section>
+  <h2>الداتا وطريقة الاختبار</h2>
+  <p>استبعدنا 6 صور متطابقة عليها تصنيفات متعارضة، واستخدمنا تقسيمة ثابتة ببذرة 42. الصور الأصلية اتصورت على خلفية بيضاء، والنتائج هنا على صور الاختبار من نفس الداتا. <a href="https://github.com/garythung/trashnet#dataset">مصدر داتا TrashNet</a></p>
+</section>
+</main></body></html>

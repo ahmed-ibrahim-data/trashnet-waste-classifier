@@ -1,0 +1,1 @@
+"""TrashNet image classification project."""
